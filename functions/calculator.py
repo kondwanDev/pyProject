@@ -15,12 +15,12 @@ def calc(option, *args, **kwargs):
      if option == "add":
           result=0
           if not args:
-               raise ValueError("the operands must be numbers")
+               raise ValueError("no numbers provided for addition")
           result =sum(args)
      
      elif option == "subtract":
           if not args:
-               raise ValueError("the operands must numbers")
+               raise ValueError("no numbers provided for subtraction")
           else:
                result=args[0]
                for i in args[1:]:
@@ -29,13 +29,13 @@ def calc(option, *args, **kwargs):
      elif option == "multiply":
           result=1
           if not args:
-               raise ValueError("the operands must numbers")
+               raise ValueError("no numbers provided for multiplication")
           else:
                for i in args:
                     result*=i
      elif option == "divide":
           if not args:
-               raise ValueError("the operands must numbers")
+               raise ValueError("no numbers provided for division")
           result=args[0]
           for i in args[1:]:
                if i==0:
@@ -44,7 +44,7 @@ def calc(option, *args, **kwargs):
                     result/=i
      elif option == "log":
           if not args:
-               raise ValueError("the operands must numbers")
+               raise ValueError("no number provided for algorithm")
           if len(args)==1:
                if args[0]<=0:
                     raise ValueError("operand must be positive")
@@ -52,6 +52,13 @@ def calc(option, *args, **kwargs):
                     result=math.log(args[0])
           else:
                raise ValueError("operands must be exactly one")
+     elif option == "power":
+          if not args:
+               raise ValueError("no numbers provided for power")
+          if len(args)!=2:
+               raise ValueError("the operands must only be two")
+          else:
+               result=args[0]**args[1]
      else:
           return f"invalid option:{option}"
      
@@ -60,7 +67,9 @@ def calc(option, *args, **kwargs):
      return result
 
 try:
-     num=calc("login",3,round_to=3)
+     num=calc("power",3,6,7)
      print(num)
 except Exception as e:
      print("error:",e)
+except Exception as ve:
+     print("unexpected behavior:",ve)
